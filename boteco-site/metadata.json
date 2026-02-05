@@ -1,0 +1,7 @@
+{
+  "name": "Boteco Do Embaixador - Website Oficial",
+  "description": "O melhor boteco de Sorriso, MT. Comida caipira no fogão a lenha, espetinhos e cerveja geladíssima.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

@@ -1,0 +1,72 @@
+
+import React from 'react';
+
+interface ContactSectionProps {
+  onSeeAllContacts: () => void;
+}
+
+const ContactSection: React.FC<ContactSectionProps> = ({ onSeeAllContacts }) => {
+  return (
+    <section id="contato" className="py-20 bg-stone-900 text-white">
+      <div className="container mx-auto px-4">
+        <div className="grid lg:grid-cols-2 gap-16 items-start">
+          <div>
+            <h2 className="text-4xl font-bold mb-6">Venha nos visitar!</h2>
+            <p className="text-stone-400 mb-8 max-w-lg">
+              Estamos localizados no coração de Sorriso - MT. Ambiente familiar, descontraído e com a verdadeira comida brasileira.
+            </p>
+
+            <div className="space-y-6">
+              <div className="flex items-start">
+                <div className="bg-amber-700 p-3 rounded-lg mr-4">📍</div>
+                <div>
+                  <h4 className="font-bold text-lg">Endereço</h4>
+                  <p className="text-stone-400">Av. Porto Alegre, 1651 - Morada do Sol, Sorriso - MT, 78890-000</p>
+                  <a href="https://maps.google.com/?q=Boteco+Do+Embaixador+Sorriso" target="_blank" className="text-yellow-500 hover:underline text-sm mt-1 inline-block">Ver no Google Maps</a>
+                </div>
+              </div>
+
+              <div className="flex items-start">
+                <div className="bg-amber-700 p-3 rounded-lg mr-4">📞</div>
+                <div>
+                  <h4 className="font-bold text-lg">Telefone & WhatsApp</h4>
+                  <p className="text-stone-400">(66) 99215-6647</p>
+                </div>
+              </div>
+
+              <div className="flex items-start">
+                <div className="bg-amber-700 p-3 rounded-lg mr-4">⏰</div>
+                <div>
+                  <h4 className="font-bold text-lg">Horários</h4>
+                  <p className="text-stone-400">Almoço: 11:00 – 14:00 | Noite: 18:00 – 22:30</p>
+                </div>
+              </div>
+            </div>
+
+            <button 
+              onClick={onSeeAllContacts}
+              className="mt-12 bg-yellow-500 text-amber-900 px-8 py-4 rounded-full font-bold hover:bg-yellow-400 transition transform hover:scale-105"
+            >
+              Ver Outros Canais de Contato
+            </button>
+          </div>
+
+          <div className="h-96 bg-stone-800 rounded-3xl overflow-hidden shadow-2xl relative group border-4 border-stone-800 cursor-pointer" onClick={onSeeAllContacts}>
+             <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15655.434057877543!2d-55.72750388147321!3d-12.518693710183057!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93036bb0a6d07d1b%3A0x67300c7324836647!2sAv.%20Porto%20Alegre%2C%201651%20-%20Morada%20do%20Sol%2C%20Sorriso%20-%20MT%2C%2078890-000!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr" 
+                width="100%" 
+                height="100%" 
+                style={{ border: 0 }} 
+                allowFullScreen={true} 
+                loading="lazy" 
+                referrerPolicy="no-referrer-when-downgrade"
+                className="grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition duration-500 pointer-events-none"
+              ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default ContactSection;

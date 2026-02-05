@@ -1,0 +1,88 @@
+
+import React from 'react';
+import { Review } from '../types';
+
+interface ReviewSectionProps {
+  onSeeAllReviews: () => void;
+}
+
+const reviews: Review[] = [
+  { 
+    name: "Dioner Siqueira dos Santos", 
+    rating: 5, 
+    comment: "O melhor boteco de Sorriso, comida boa e com preço justo, almoço com comida caipira no fogão a lenha e carne assada.", 
+    date: "há 4 anos", 
+    isLocalGuide: true 
+  },
+  { 
+    name: "Aline Rezende", 
+    rating: 5, 
+    comment: "Lugar super agradável, música boa!! Muito bom o espetinho.", 
+    date: "há 2 semanas", 
+    isLocalGuide: true 
+  },
+  { 
+    name: "Patty Pereira", 
+    rating: 5, 
+    comment: "Música boa, pena que começa cedo e termina cedo. Ótimo atendimento.", 
+    date: "há 7 meses", 
+    isLocalGuide: true 
+  }
+];
+
+const ReviewSection: React.FC<ReviewSectionProps> = ({ onSeeAllReviews }) => {
+  return (
+    <section id="avaliacoes" className="py-20 bg-white">
+      <div className="container mx-auto px-4">
+        <div className="flex flex-col md:flex-row justify-between items-end mb-12">
+          <div>
+            <h2 className="text-4xl font-bold text-amber-900 mb-2">O que dizem os Embaixadores</h2>
+            <div className="w-24 h-1 bg-yellow-500"></div>
+          </div>
+          <div className="mt-4 md:mt-0 flex items-center bg-stone-100 p-4 rounded-lg">
+            <div className="text-4xl font-bold text-amber-900 mr-4">4,5</div>
+            <div>
+              <div className="flex text-yellow-500">
+                {"★★★★★".split('').map((s, i) => <span key={i}>{s}</span>)}
+              </div>
+              <div className="text-sm text-gray-500">225 avaliações no Google</div>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8">
+          {reviews.map((rev, idx) => (
+            <div key={idx} className="bg-stone-50 p-6 rounded-xl border border-stone-200 relative">
+              <div className="flex items-center mb-4">
+                <div className="w-12 h-12 bg-amber-700 rounded-full flex items-center justify-center text-white font-bold text-xl mr-3">
+                  {rev.name.charAt(0)}
+                </div>
+                <div>
+                  <h4 className="font-bold text-gray-800">{rev.name}</h4>
+                  {rev.isLocalGuide && <p className="text-xs text-amber-600 font-semibold uppercase">Local Guide</p>}
+                </div>
+              </div>
+              <div className="flex text-yellow-500 mb-3 text-sm">
+                {"★".repeat(rev.rating)}
+                {"☆".repeat(5 - rev.rating)}
+              </div>
+              <p className="text-gray-700 italic">"{rev.comment}"</p>
+              <p className="text-xs text-gray-400 mt-4">{rev.date}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-12 text-center">
+          <button 
+            onClick={onSeeAllReviews}
+            className="text-amber-900 font-bold border-b-2 border-amber-900 hover:text-amber-700 hover:border-amber-700 transition"
+          >
+            Ver todas as 225 avaliações
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default ReviewSection;

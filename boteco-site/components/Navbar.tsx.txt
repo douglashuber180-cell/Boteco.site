@@ -1,0 +1,56 @@
+
+import React, { useState, useEffect } from 'react';
+import { ViewState } from '../App';
+
+interface NavbarProps {
+  onNavigate: (view: ViewState) => void;
+  isSimplified?: boolean;
+  currentView: ViewState;
+}
+
+const Navbar: React.FC<NavbarProps> = ({ onNavigate, isSimplified = false, currentView }) => {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const logoUrl = "https://images.unsplash.com/photo-1582106245687-cbb466a9f07f?q=80&w=200&h=200&auto=format&fit=crop";
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const navLinks: { label: string; view: ViewState }[] = [
+    { label: 'Cardápio', view: 'menu' },
+    { label: 'Programação', view: 'schedule' },
+    { label: 'Avaliações', view: 'reviews' },
+    { label: 'Contato', view: 'contact' },
+  ];
+
+  return (
+    <nav className={`fixed w-full z-50 transition-all duration-300 ${isScrolled || isSimplified ? 'bg-amber-900 shadow-lg py-2' : 'bg-transparent py-4'}`}>
+      <div className="container mx-auto px-4 flex justify-between items-center">
+        <button onClick={() => onNavigate('home')} className="flex items-center space-x-3 group">
+          <img 
+            src={logoUrl} 
+            alt="Logo Boteco do Embaixador" 
+            className="w-10 h-10 rounded-full object-cover border-2 border-white shadow-md group-hover:scale-110 transition duration-300"
+          />
+          <span className="text-white font-bold text-xl hidden sm:inline tracking-tight">Boteco Do Embaixador</span>
+        </button>
+        
+        <div className="flex space-x-4 md:space-x-6 text-white text-[10px] md:text-sm font-semibold uppercase tracking-wider">
+          {navLinks.map((link) => (
+            <button 
+              key={link.view}
+              onClick={() => onNavigate(link.view)}
+              className={`hover:text-yellow-400 transition pb-1 border-b-2 ${currentView === link.view ? 'border-yellow-400 text-yellow-400' : 'border-transparent'}`}
+            >
+              {link.label}
+            </button>
+          ))}
+        </div>
+      </div>
+    </nav>
+  );
+};
+
+export default Navbar;

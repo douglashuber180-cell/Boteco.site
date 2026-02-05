@@ -1,0 +1,100 @@
+
+import React from 'react';
+
+interface ReviewsPageProps {
+  onBack: () => void;
+}
+
+const allReviews = [
+  { 
+    name: "Aline Rezende", 
+    rating: 5, 
+    comment: "Lugar super agradável, música boa!! O espetinho de medalhão estava divino e a cerveja trincando.", 
+    date: "2 semanas atrás", 
+    localGuide: true 
+  },
+  { 
+    name: "João Pedro Silva", 
+    rating: 5, 
+    comment: "Ambiente descontraído, ótimo atendimento e o espetinho é o melhor da região.", 
+    date: "1 mês atrás", 
+    localGuide: false 
+  },
+  { 
+    name: "Maria Clara", 
+    rating: 4, 
+    comment: "Comida deliciosa, tempero caseiro mesmo. Só achei um pouco barulhento na sexta, mas faz parte do clima.", 
+    date: "3 meses atrás", 
+    localGuide: true 
+  },
+  { 
+    name: "Patty Pereira", 
+    rating: 5, 
+    comment: "Música boa, no almoço o restaurante tem a melhor marmita que já comi em Sorriso.", 
+    date: "7 meses atrás", 
+    localGuide: true 
+  },
+  { 
+    name: "Dioner Siqueira dos Santos", 
+    rating: 5, 
+    comment: "O melhor boteco de Sorriso, comida boa e com preço justo, almoço no fogão a lenha.", 
+    date: "4 anos atrás", 
+    localGuide: true 
+  }
+];
+
+const ReviewsPage: React.FC<ReviewsPageProps> = ({ onBack }) => {
+  return (
+    <div className="min-h-screen bg-stone-50 pt-24 pb-12">
+      <div className="container mx-auto px-4 max-w-4xl">
+        <button onClick={onBack} className="mb-8 flex items-center text-amber-900 font-bold hover:text-amber-700 transition group">
+          <span className="mr-2 transform group-hover:-translate-x-1 transition-transform">←</span> Voltar para o Início
+        </button>
+
+        <div className="bg-white shadow-xl rounded-3xl overflow-hidden border border-stone-100">
+          <div className="bg-amber-900 p-10 text-white text-center relative">
+            <h1 className="text-4xl font-bold mb-4">Avaliações da Comunidade</h1>
+            <div className="flex flex-col items-center justify-center">
+              <div className="flex items-center space-x-4 mb-2">
+                <span className="text-5xl font-bold text-yellow-400">4,5</span>
+                <div className="text-left">
+                  <div className="text-yellow-400 text-xl">★★★★★</div>
+                  <p className="text-amber-200 text-xs uppercase font-bold">Média Geral</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="p-6 md:p-10 divide-y divide-stone-100">
+            {allReviews.map((rev, idx) => (
+              <div key={idx} className="py-8 first:pt-0 last:pb-0">
+                <div className="flex items-start">
+                  <div className="w-12 h-12 rounded-full bg-stone-100 flex items-center justify-center text-amber-900 font-bold text-xl mr-4 border border-stone-200">
+                    {rev.name.charAt(0)}
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="font-bold text-lg text-stone-800 flex items-center">
+                      {rev.name}
+                      {rev.localGuide && (
+                        <span className="ml-2 text-[9px] bg-amber-600 text-white px-2 py-0.5 rounded-full uppercase">
+                          Local Guide
+                        </span>
+                      )}
+                    </h3>
+                    <div className="flex items-center text-yellow-500 text-sm my-1">
+                      {"★".repeat(rev.rating)}{"☆".repeat(5-rev.rating)}
+                      <span className="ml-3 text-stone-400 text-xs">{rev.date}</span>
+                    </div>
+                    <p className="text-stone-600 italic mt-2">"{rev.comment}"</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ReviewsPage;

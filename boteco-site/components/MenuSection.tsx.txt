@@ -1,0 +1,53 @@
+
+import React from 'react';
+import { MenuItem } from '../types';
+
+interface MenuSectionProps {
+  onSeeFullMenu: () => void;
+}
+
+const menuItems: MenuItem[] = [
+  { name: 'Marmita do Embaixador', description: 'Comida caipira feita no fogão a lenha.', category: 'lunch', price: 'R$ 25,00' },
+  { name: 'Espetinho Especial', description: 'Diversos sabores assados na brasa.', category: 'dinner', price: 'R$ 15,00' },
+  { name: 'French Fries', description: 'Porção crocante clássica da casa.', category: 'portions', price: 'R$ 28,00' },
+  { name: 'Gim com Maracujá', description: 'Refrescante mix premium.', category: 'drinks', price: 'R$ 28,00' },
+];
+
+const MenuSection: React.FC<MenuSectionProps> = ({ onSeeFullMenu }) => {
+  return (
+    <section id="cardapio" className="py-20 bg-stone-100">
+      <div className="container mx-auto px-4">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl font-bold text-amber-900 mb-2">Sugestões do Chefe</h2>
+          <p className="text-stone-500">Os favoritos da nossa embaixada em Sorriso</p>
+          <div className="w-24 h-1 bg-yellow-500 mx-auto mt-4"></div>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+          {menuItems.map((item, idx) => (
+            <div key={idx} className="bg-white p-6 rounded-2xl shadow-sm hover:shadow-xl transition transform hover:-translate-y-1">
+              <span className="text-xs font-bold text-amber-600 uppercase tracking-widest">{item.category}</span>
+              <h4 className="font-bold text-lg mt-1">{item.name}</h4>
+              <p className="text-gray-500 text-sm mt-2 mb-4 line-clamp-2">{item.description}</p>
+              <div className="flex justify-between items-center border-t border-stone-100 pt-4">
+                <span className="text-amber-900 font-bold">{item.price}</span>
+                <button onClick={onSeeFullMenu} className="text-amber-600 text-xs font-bold hover:underline">Detalhes</button>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="flex justify-center">
+          <button 
+            onClick={onSeeFullMenu}
+            className="bg-amber-900 text-white px-12 py-4 rounded-full font-bold shadow-lg hover:bg-amber-800 transition transform hover:scale-105"
+          >
+            Ver Cardápio Detalhado com Preços
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default MenuSection;
